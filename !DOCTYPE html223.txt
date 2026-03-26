@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="UTF-8">
+<title>ARC Raiders 玩家網誌 | 地球編年史</title>
+
+<style>
+/* --- 基礎樣式 --- */
+body {
+    margin: 0;
+    font-family: "微軟正黑體", sans-serif;
+    color: white;
+    
+    /* 背景圖 - 建議替換為符合末日氛圍的圖片，例如廢墟或荒漠 */
+    background: #0b0f1a url("圖檔.png") no-repeat center center fixed;
+    background-size: cover;
+}
+
+/* 半透明遮罩 */
+.overlay {
+    background-color: rgba(0,0,0,0.85); /* 稍微加深遮罩，提升文字可讀性 */
+    min-height: 100vh;
+}
+
+/* --- 頁首 (Header) --- */
+header {
+    text-align: center;
+    padding: 60px 40px;
+}
+header h1 {
+    font-size: 48px;
+    color: #38bdf8;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+header p {
+    font-size: 18px;
+    color: #94a3b8;
+}
+
+/* --- 內容容器 --- */
+.container {
+    width: 80%;
+    max-width: 1000px; /* 限制最大寬度，在寬螢幕上更好看 */
+    margin: auto;
+    padding-bottom: 50px;
+}
+
+/* --- 文章卡片 (Common Post Style) --- */
+.post {
+    background: rgba(17,24,39,0.95);
+    margin: 40px 0;
+    padding: 30px;
+    border-radius: 15px;
+    border: 1px solid rgba(56, 189, 248, 0.1); /* 加入淡淡的藍色邊框 */
+
+    /* 動畫初始狀態 */
+    opacity: 0;
+    transform: translateY(30px);
+    transition: 0.8s ease-out;
+}
+
+/* 卡片出現動畫 */
+.post.show {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+h2 {
+    color: #38bdf8;
+    font-size: 28px;
+    margin-top: 0;
+    margin-bottom: 20px;
+}
+
+/* --- 遊戲玩法列表 --- */
+.gameplay-list {
+    list-style-type: none;
+    padding: 0;
+}
+.gameplay-list li {
+    background: rgba(30, 41, 59, 0.5);
+    margin: 10px 0;
+    padding: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #38bdf8;
+}
+
+/* --- [特殊] 世界歷史時間軸樣式 --- */
+.timeline {
+    border-left: 2px solid #38bdf8;
+    margin-left: 20px;
+    padding-left: 30px;
+    position: relative;
+}
+
+/* 時間軸上的圓點 */
+.era-item {
+    margin-bottom: 40px;
+    position: relative;
+}
+.era-item::before {
+    content: "";
+    position: absolute;
+    left: -41px; /* 調整圓點位置 */
+    top: 5px;
+    width: 20px;
+    height: 20px;
+    background: #0b0f1a;
+    border: 2px solid #38bdf8;
+    border-radius: 50%;
+}
+
+/* 時代標題 */
+.era-title {
+    font-weight: bold;
+    font-size: 22px;
+    color: #38bdf8;
+    margin-bottom: 10px;
+}
+
+/* 時代內容 */
+.era-content {
+    background: rgba(30, 41, 59, 0.4);
+    padding: 20px;
+    border-radius: 8px;
+    line-height: 1.8; /* 增加行距，更易閱讀 */
+    color: #e2e8f0;
+}
+
+/* 特別強調：當前時代 */
+.highlight-era {
+    border: 1px solid #38bdf8;
+    background: rgba(56, 189, 248, 0.1);
+    box-shadow: 0 0 15px rgba(56, 189, 248, 0.2);
+}
+
+/* --- 留言區 --- */
+.comment-box {
+    background: rgba(0,0,0,0.6);
+    padding: 20px;
+    border-radius: 10px;
+}
+
+textarea {
+    width: 100%;
+    height: 100px;
+    margin-top: 10px;
+    background: rgba(30, 41, 59, 0.8);
+    color: white;
+    border: 1px solid #1e293b;
+    border-radius: 5px;
+    padding: 10px;
+    font-family: inherit;
+    box-sizing: border-box; /* 確保 padding 不會撐破容器 */
+}
+
+button {
+    margin-top: 10px;
+    padding: 10px 20px;
+    background: #38bdf8;
+    border: none;
+    color: black;
+    cursor: pointer;
+    font-weight: bold;
+    border-radius: 5px;
+    transition: background 0.3s;
+}
+button:hover {
+    background: #0ea5e9;
+}
+
+/* 留言顯示 */
+.comment {
+    background: #1e293b;
+    margin-top: 15px;
+    padding: 15px;
+    border-radius: 8px;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.1);
+}
+
+/* --- 頁尾 (Footer) --- */
+footer {
+    text-align: center;
+    padding: 30px;
+    color: #94a3b8;
+    border-top: 1px solid rgba(56, 189, 248, 0.1);
+}
+</style>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<header>
+    <h1>ARC Raiders 玩家網誌</h1>
+    <p>末日生存 × 機械入侵 — 在絕望的地表上尋找希望</p>
+</header>
+
+<div class="container">
+
+<div class="post">
+    <h2>遊戲介紹</h2>
+    <p>
+        《ARC Raiders》是一款未來科幻射擊遊戲，
+        玩家需要在被機械生命體入侵的地球中生存，
+        並前往地表收集資源。
+    </p>
+</div>
+
+<div class="post">
+    <h2>極限生存的法則</h2>
+    <p>在地表，你需要時刻保持警惕。這不是普通的射擊遊戲，這裡是極限生存戰場。</p>
+    <ul class="gameplay-list">
+        <li><strong>PvPvE 戰鬥：</strong> 你不只要對抗無情的 ARC 機器人，還要提防其他同樣垂涎資源的玩家。他們可能是盟友，也可能隨時在背後捅你一刀。</li>
+        <li><strong>限時探索：</strong> 地表的輻射和 ARC 的巡邏會隨時間加劇。你必須在撤離點關閉前趕到。</li>
+        <li><strong>撤離機制：</strong> 撿到再好的裝備，只要沒能成功抵達撤離點並撤離，一切都是徒勞。成功撤離才算贏。</li>
+        <li><strong>死亡會掉裝：</strong> 這是最残酷的一點。如果你在地表死亡，你身上所有的裝備、收集到的資源都會掉落，成為別人的戰利品。這是一場高風險、高回報的豪賭。</li>
+    </ul>
+</div>
+
+<div class="post">
+    <h2 style="text-align: center; letter-spacing: 4px; color: #f2f2f2;">地球編年史：人類的五個時代</h2>
+    <p style="text-align: center; color: #94a3b8; margin-bottom: 30px; font-style: italic;">— 從末日降臨到機械入侵的黑暗歷史 —</p>
+
+    <div class="timeline">
+        <div class="era-item">
+            <div class="era-title">時代 I & II：大崩潰與大撤離 (The Collapse & Exodus)</div>
+            <div class="era-content">
+                <p>這是末日的起點，發生在許多世代之前。滔天洪水、赤地千里與巨大地震彷彿有意抹去所有文明。當大多數人在地表掙扎滅亡時，一小群精英帶著失傳的「神奇科技」離巢進入太空，留下了如<strong>「太空港」</strong>高塔般的宏偉遺跡。其餘倖存者則潛入黑暗的地下生活。</p>
+            </div>
+        </div>
+
+        <div class="era-item">
+            <div class="era-title">時代 III：日出時代 (The Sunrise)</div>
+            <div class="era-content">
+                <p>漫長的黑暗後，地球生態奇蹟般復原。人類重返地表，回收舊技術並試圖重建有組織的社會。那是希望萌芽的短暫瞬間，卻也是風雨前的寧靜。</p>
+            </div>
+        </div>
+
+        <div class="era-item">
+            <div class="era-title">時代 IV：第一波 (The First Wave)</div>
+            <div class="era-content">
+                <p>就在世界即將復甦時，兇殘的 ARC 機械生命體首次從天而降。這場突如其來的入侵粉碎了日出時代的所有進步，人類在血腥的屠殺中被迫再次撤回地下避難所。這段記憶成為了倖存者心中永恆的恐懼。</p>
+            </div>
+        </div>
+
+        <div class="era-item highlight-era">
+            <div class="era-title">時代 V：第二波 (The Second Wave) —— 當前時代</div>
+            <div class="era-content">
+                <p>入侵再次加劇。改良後的 ARC 機器以更精密的戰術和物理設計降臨地表。雖然危機四伏，但對於像我們這樣的<strong>「奇襲者 (Raiders)」</strong>來說，這也是一個「富貴險中求」的機會。我們明知險途，卻依然穿梭在廢墟之中，只為換取生存的資糧。</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="post">
+    <h2>我的心得</h2>
+    <p>
+        這款遊戲最刺激的地方在於「撿到裝備之後的壓力」，
+        隨時可能被其他玩家擊敗，讓人非常緊張！
+    </p>
+    <p style="font-style: italic; color: #94a3b8;">
+        (註：站在馬拉諾的沙丘上望向那座巨大的太空港高塔時，我才意識到，我們現在拼命回收的「垃圾」，曾是那個時代人類通往繁星的希望。)
+    </p>
+</div>
+
+<div class="post">
+    <h2>留言區</h2>
+
+    <div class="comment-box">
+        <textarea id="commentInput" placeholder="分享你的生存故事..."></textarea>
+        <button onclick="addComment()">送出留言</button>
+
+        <div id="commentList"></div>
+    </div>
+</div>
+
+</div>
+
+<footer>
+<p>© 2026 ARC Raiders Blog | 由 Raider `YourName` 建立</p>
+</footer>
+
+</div>
+
+<script>
+
+// 1. 滑動出現動畫 (優化版：頁面載入時先執行一次，確保首屏內容顯示)
+function handleScroll() {
+    document.querySelectorAll(".post").forEach(el => {
+        const top = el.getBoundingClientRect().top;
+        if (top < window.innerHeight - 50) {
+            el.classList.add("show");
+        }
+    });
+}
+
+// 監聽滾動事件
+window.addEventListener("scroll", handleScroll);
+// 初始化執行一次
+handleScroll();
+
+// 2. 留言功能（前端版）
+function addComment() {
+    let input = document.getElementById("commentInput");
+    let list = document.getElementById("commentList");
+
+    if (input.value.trim() === "") return;
+
+    let div = document.createElement("div");
+    div.className = "comment";
+    div.textContent = input.value;
+
+    list.appendChild(div);
+    input.value = "";
+}
+
+</script>
+
+</body>
+</html>
